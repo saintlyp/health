@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>黄精百合粉 - 科学减肥，效果显著</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #2E8B57 0%, #3CB371 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo::before {
+            content: "🌿";
+            margin-right: 0.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+        
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+        
+        .btn {
+            padding: 0.5rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-outline:hover {
+            background: white;
+            color: #2E8B57;
+        }
+        
+        .btn-primary {
+            background: #FFD700;
+            color: #333;
+        }
+        
+        .btn-primary:hover {
+            background: #FFC700;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 4rem 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            color: #2E8B57;
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s ease;
+        }
+        
+        .hero .subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 3rem;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .feature {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            animation: fadeInUp 0.8s ease 0.6s both;
+        }
+        
+        .feature:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .feature h3 {
+            color: #2E8B57;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Cases Section */
+        .cases {
+            padding: 4rem 0;
+            background: white;
+        }
+        
+        .cases h2 {
+            text-align: center;
+            color: #2E8B57;
+            margin-bottom: 3rem;
+            font-size: 2.5rem;
+        }
+        
+        .cases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .case-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .case-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .case-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2E8B57, #3CB371);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1rem;
+        }
+        
+        .case-name {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+        
+        .case-result {
+            color: #2E8B57;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .case-comment {
+            color: #666;
+            font-style: italic;
+        }
+        
+        /* Advantages Section */
+        .advantages {
+            padding: 4rem 0;
+            background: #f8f9fa;
+        }
+        
+        .advantages h2 {
+            text-align: center;
+            color: #2E8B57;
+            margin-bottom: 3rem;
+            font-size: 2.5rem;
+        }
+        
+        .advantages-list {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        
+        .advantage-item {
+            display: flex;
+            align-items: center;
+            background: white;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .advantage-icon {
+            font-size: 1.5rem;
+            margin-right: 0.5rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: #2E8B57;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .nav-links {
+                gap: 1rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .cases-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">黄精百合粉</div>
+            <div class="nav-links">
+                <a href="product.html">产品详情</a>
+                <a href="register.html">立即注册</a>
+                <a href="#" class="btn btn-outline">在线咨询</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1>🌿 黄精百合粉 - 科学减肥，效果显著</h1>
+                <p class="subtitle">💪 单疗程20天，三个疗程见证改变 | 🛡️ 效果明显，无效退款 | 👨‍⚕️ 专业团队全程指导</p>
+                
+                <div class="hero-buttons">
+                    <a href="#" class="btn btn-primary">立即咨询</a>
+                    <a href="product.html" class="btn btn-outline">了解详情</a>
+                </div>
+
+                <div class="features">
+                    <div class="feature">
+                        <div class="feature-icon">💪</div>
+                        <h3>单疗程20天</h3>
+                        <p>科学配方，快速见效</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">🛡️</div>
+                        <h3>无效退款</h3>
+                        <p>效果保障，放心购买</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">👨‍⚕️</div>
+                        <h3>专业指导</h3>
+                        <p>全程跟踪，贴心服务</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cases">
+            <div class="container">
+                <h2>✨ 真实案例</h2>
+                <div class="cases-grid">
+                    <div class="case-card">
+                        <div class="case-avatar">张</div>
+                        <div class="case-name">张女士</div>
+                        <div class="case-result">-8kg/30天</div>
+                        <div class="case-comment">"效果很棒，朋友们都说我瘦了很多！"</div>
+                    </div>
+                    <div class="case-card">
+                        <div class="case-avatar">李</div>
+                        <div class="case-name">李先生</div>
+                        <div class="case-result">-12kg/60天</div>
+                        <div class="case-comment">"三个疗程下来，身材变化很明显"</div>
+                    </div>
+                    <div class="case-card">
+                        <div class="case-avatar">王</div>
+                        <div class="case-name">王女士</div>
+                        <div class="case-result">-10kg/45天</div>
+                        <div class="case-comment">"推荐给朋友了，真的很满意"</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="advantages">
+            <div class="container">
+                <h2>📊 产品优势</h2>
+                <div class="advantages-list">
+                    <div class="advantage-item">
+                        <span class="advantage-icon">🔬</span>
+                        <span>科学配方</span>
+                    </div>
+                    <div class="advantage-item">
+                        <span class="advantage-icon">✅</span>
+                        <span>安全有效</span>
+                    </div>
+                    <div class="advantage-item">
+                        <span class="advantage-icon">👨‍⚕️</span>
+                        <span>专业指导</span>
+                    </div>
+                    <div class="advantage-item">
+                        <span class="advantage-icon">🛡️</span>
+                        <span>效果保障</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 黄精百合粉减肥产品服务平台. 保留所有权利.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // 滚动动画
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // 观察所有feature和case-card元素
+        document.querySelectorAll('.feature, .case-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

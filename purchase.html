@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>选择疗程方案 - 黄精百合粉</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #2E8B57 0%, #3CB371 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+        }
+        
+        .logo::before {
+            content: "🌿";
+            margin-right: 0.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .back-link {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        /* Purchase Section */
+        .purchase-section {
+            padding: 3rem 0;
+            min-height: calc(100vh - 80px);
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #2E8B57;
+            margin-bottom: 3rem;
+        }
+        
+        /* Treatment Options */
+        .treatment-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .treatment-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            position: relative;
+            cursor: pointer;
+            border: 3px solid transparent;
+        }
+        
+        .treatment-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .treatment-card.selected {
+            border-color: #2E8B57;
+            background: linear-gradient(135deg, rgba(46, 139, 87, 0.05) 0%, rgba(60, 179, 113, 0.05) 100%);
+        }
+        
+        .treatment-card.recommended {
+            border-color: #FFD700;
+        }
+        
+        .recommended-badge {
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            background: #ff4444;
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+        
+        .treatment-image {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-size: 4rem;
+        }
+        
+        .treatment-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2E8B57;
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+        
+        .treatment-duration {
+            text-align: center;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+        
+        .treatment-price {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        
+        .price-current {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2E8B57;
+        }
+        
+        .price-original {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 1rem;
+            margin-left: 0.5rem;
+        }
+        
+        .price-saving {
+            color: #ff4444;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .treatment-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+        
+        .treatment-features li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .treatment-features li::before {
+            content: "•";
+            color: #2E8B57;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        .select-btn {
+            width: 100%;
+            padding: 1rem;
+            background: #2E8B57;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .select-btn:hover {
+            background: #3CB371;
+            transform: translateY(-2px);
+        }
+        
+        .treatment-card.selected .select-btn {
+            background: #FFD700;
+            color: #333;
+        }
+        
+        /* Promotions */
+        .promotions {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .promotions-title {
+            font-size: 1.5rem;
+            color: #2E8B57;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        .promotion-list {
+            list-style: none;
+        }
+        
+        .promotion-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .promotion-item:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+        
+        .promotion-icon {
+            font-size: 1.5rem;
+            margin-right: 1rem;
+        }
+        
+        .promotion-text {
+            flex: 1;
+        }
+        
+        .promotion-value {
+            font-weight: bold;
+            color: #ff4444;
+        }
+        
+        /* Order Form */
+        .order-form {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .form-title {
+            font-size: 1.5rem;
+            color: #2E8B57;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #555;
+        }
+        
+        input[type="text"],
+        input[type="tel"],
+        textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #2E8B57;
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        /* Payment Methods */
+        .payment-methods {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .payment-title {
+            font-size: 1.5rem;
+            color: #2E8B57;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .payment-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+        
+        .payment-option {
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .payment-option:hover {
+            border-color: #2E8B57;
+            background: #f8f9fa;
+        }
+        
+        .payment-option.selected {
+            border-color: #2E8B57;
+            background: #2E8B57;
+            color: white;
+        }
+        
+        .payment-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .payment-name {
+            font-weight: 500;
+        }
+        
+        /* Order Summary */
+        .order-summary {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .summary-title {
+            font-size: 1.5rem;
+            color: #2E8B57;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .summary-row:last-child {
+            border-bottom: none;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #2E8B57;
+            padding-top: 1rem;
+        }
+        
+        .summary-label {
+            color: #666;
+        }
+        
+        .summary-value {
+            font-weight: 500;
+        }
+        
+        .discount-value {
+            color: #ff4444;
+        }
+        
+        /* Agreement */
+        .agreement {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .agreement-checkbox {
+            margin-right: 0.5rem;
+        }
+        
+        .agreement-links {
+            color: #2E8B57;
+            text-decoration: none;
+        }
+        
+        .agreement-links:hover {
+            text-decoration: underline;
+        }
+        
+        /* Submit Button */
+        .submit-section {
+            text-align: center;
+        }
+        
+        .submit-btn {
+            background: #FFD700;
+            color: #333;
+            border: none;
+            padding: 1.2rem 3rem;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+        }
+        
+        .submit-btn:hover {
+            background: #FFC700;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4);
+        }
+        
+        .submit-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .treatment-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .payment-options {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="product.html" class="back-link">
+                <span>←</span>
+                <span>返回产品详情</span>
+            </a>
+            <div class="logo">黄精百合粉</div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="purchase-section">
+            <div class="container">
+                <h1 class="section-title">🌿 黄精百合粉疗程选择</h1>
+                
+                <!-- Treatment Options -->
+                <div class="treatment-options">
+                    <div class="treatment-card" onclick="selectTreatment(this, 'single')">
+                        <div class="treatment-image">🌿</div>
+                        <div class="treatment-name">单疗程体验包</div>
+                        <div class="treatment-duration">20天疗程</div>
+                        <div class="treatment-price">
+                            <span class="price-current">¥5,980</span>
+                        </div>
+                        <ul class="treatment-features">
+                            <li>适合首次体验</li>
+                            <li>基础减重效果</li>
+                            <li>专业指导服务</li>
+                        </ul>
+                        <button class="select-btn">选择此方案</button>
+                    </div>
+                    
+                    <div class="treatment-card recommended" onclick="selectTreatment(this, 'triple')">
+                        <div class="recommended-badge">⭐推荐</div>
+                        <div class="treatment-image">🌿🌿🌿</div>
+                        <div class="treatment-name">三疗程优选包</div>
+                        <div class="treatment-duration">60天疗程</div>
+                        <div class="treatment-price">
+                            <span class="price-current">¥15,940</span>
+                            <span class="price-original">¥17,940</span>
+                        </div>
+                        <div class="price-saving">节省: ¥2,000</div>
+                        <ul class="treatment-features">
+                            <li>效果更明显</li>
+                            <li>性价比最高</li>
+                            <li>全程VIP服务</li>
+                            <li>无效退款保障</li>
+                        </ul>
+                        <button class="select-btn">选择此方案</button>
+                    </div>
+                </div>
+
+                <!-- Promotions -->
+                <div class="promotions">
+                    <h2 class="promotions-title">🎁 限时优惠</h2>
+                    <ul class="promotion-list">
+                        <li class="promotion-item">
+                            <span class="promotion-icon">🎉</span>
+                            <span class="promotion-text">新用户首单立减</span>
+                            <span class="promotion-value">¥200</span>
+                        </li>
+                        <li class="promotion-item">
+                            <span class="promotion-icon">👥</span>
+                            <span class="promotion-text">推荐好友双方各得</span>
+                            <span class="promotion-value">¥300优惠券</span>
+                        </li>
+                        <li class="promotion-item">
+                            <span class="promotion-icon">⚖️</span>
+                            <span class="promotion-text">满10,000元赠送</span>
+                            <span class="promotion-value">智能体重秤</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Order Form -->
+                <div class="order-form">
+                    <h2 class="form-title">📋 订单信息</h2>
+                    <form id="orderForm">
+                        <div class="form-group">
+                            <label for="receiverName">收货人 *</label>
+                            <input type="text" id="receiverName" name="receiverName" required placeholder="请输入收货人姓名">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="receiverPhone">联系电话 *</label>
+                            <input type="tel" id="receiverPhone" name="receiverPhone" required placeholder="请输入联系电话">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="receiverAddress">收货地址 *</label>
+                            <input type="text" id="receiverAddress" name="receiverAddress" required placeholder="请输入详细收货地址">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="orderNote">备注</label>
+                            <textarea id="orderNote" name="orderNote" placeholder="有什么特殊要求请在这里说明"></textarea>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Payment Methods -->
+                <div class="payment-methods">
+                    <h2 class="payment-title">💰 支付方式</h2>
+                    <div class="payment-options">
+                        <div class="payment-option" onclick="selectPayment(this, 'wechat')">
+                            <div class="payment-icon">💚</div>
+                            <div class="payment-name">微信支付</div>
+                        </div>
+                        <div class="payment-option" onclick="selectPayment(this, 'alipay')">
+                            <div class="payment-icon">💙</div>
+                            <div class="payment-name">支付宝</div>
+                        </div>
+                        <div class="payment-option" onclick="selectPayment(this, 'bank')">
+                            <div class="payment-icon">💳</div>
+                            <div class="payment-name">银行卡</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="order-summary">
+                    <h2 class="summary-title">📊 订单汇总</h2>
+                    <div class="summary-row">
+                        <span class="summary-label">商品金额</span>
+                        <span class="summary-value" id="productAmount">¥15,940</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">优惠减免</span>
+                        <span class="summary-value discount-value" id="discountAmount">-¥200</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">实付金额</span>
+                        <span class="summary-value" id="totalAmount">¥15,740</span>
+                    </div>
+                </div>
+
+                <!-- Agreement -->
+                <div class="agreement">
+                    <label>
+                        <input type="checkbox" class="agreement-checkbox" id="agreementCheckbox">
+                        我同意《购买协议》和《退款政策》
+                    </label>
+                    <div style="margin-top: 1rem;">
+                        <a href="#" class="agreement-links">查看购买协议</a> |
+                        <a href="#" class="agreement-links">查看退款政策</a>
+                    </div>
+                </div>
+
+                <!-- Submit -->
+                <div class="submit-section">
+                    <button class="submit-btn" onclick="submitOrder()" id="submitBtn" disabled>
+                        立即支付 ¥15,740
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        let selectedTreatment = 'triple';
+        let selectedPayment = '';
+        
+        const prices = {
+            single: 5980,
+            triple: 15940
+        };
+
+        // 选择疗程
+        function selectTreatment(element, type) {
+            // 移除所有选中状态
+            document.querySelectorAll('.treatment-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            // 添加选中状态
+            element.classList.add('selected');
+            selectedTreatment = type;
+            
+            // 更新价格
+            updatePrice();
+        }
+
+        // 选择支付方式
+        function selectPayment(element, method) {
+            // 移除所有选中状态
+            document.querySelectorAll('.payment-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            // 添加选中状态
+            element.classList.add('selected');
+            selectedPayment = method;
+            
+            // 检查是否可以提交
+            checkFormValidity();
+        }
+
+        // 更新价格
+        function updatePrice() {
+            const productAmount = prices[selectedTreatment];
+            const discount = 200; // 新用户优惠
+            const total = productAmount - discount;
+            
+            document.getElementById('productAmount').textContent = `¥${productAmount.toLocaleString()}`;
+            document.getElementById('discountAmount').textContent = `-¥${discount.toLocaleString()}`;
+            document.getElementById('totalAmount').textContent = `¥${total.toLocaleString()}`;
+            document.getElementById('submitBtn').textContent = `立即支付 ¥${total.toLocaleString()}`;
+        }
+
+        // 检查表单有效性
+        function checkFormValidity() {
+            const form = document.getElementById('orderForm');
+            const agreementChecked = document.getElementById('agreementCheckbox').checked;
+            const formValid = form.checkValidity();
+            const paymentSelected = selectedPayment !== '';
+            
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = !(formValid && agreementChecked && paymentSelected);
+        }
+
+        // 监听表单变化
+        document.getElementById('orderForm').addEventListener('input', checkFormValidity);
+        document.getElementById('agreementCheckbox').addEventListener('change', checkFormValidity);
+
+        // 提交订单
+        function submitOrder() {
+            if (!selectedPayment) {
+                alert('请选择支付方式');
+                return;
+            }
+            
+            const formData = new FormData(document.getElementById('orderForm'));
+            const orderData = {
+                treatment: selectedTreatment,
+                payment: selectedPayment,
+                receiver: {
+                    name: formData.get('receiverName'),
+                    phone: formData.get('receiverPhone'),
+                    address: formData.get('receiverAddress'),
+                    note: formData.get('orderNote')
+                },
+                amount: document.getElementById('totalAmount').textContent
+            };
+            
+            // 模拟提交订单
+            console.log('订单数据:', orderData);
+            
+            // 显示支付确认
+            if (confirm(`确认支付 ${orderData.amount} 吗？`)) {
+                // 模拟跳转支付
+                alert('正在跳转到支付页面...');
+                
+                // 模拟支付成功
+                setTimeout(() => {
+                    alert('支付成功！订单已生成，即将跳转到个人中心');
+                    window.location.href = 'dashboard.html';
+                }, 2000);
+            }
+        }
+
+        // 页面加载时默认选择三疗程
+        document.addEventListener('DOMContentLoaded', function() {
+            const tripleCard = document.querySelector('.treatment-card.recommended');
+            selectTreatment(tripleCard, 'triple');
+        });
+    </script>
+</body>
+</html>

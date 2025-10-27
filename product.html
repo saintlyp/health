@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>黄精百合粉产品详情</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #2E8B57 0%, #3CB371 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+        }
+        
+        .logo::before {
+            content: "🌿";
+            margin-right: 0.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+        
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+        
+        .back-link {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        /* Product Section */
+        .product-section {
+            padding: 3rem 0;
+            background: white;
+        }
+        
+        .product-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        .product-image {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 15px;
+            padding: 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-image::before {
+            content: "🌿";
+            font-size: 8rem;
+            opacity: 0.3;
+            position: absolute;
+        }
+        
+        .product-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .product-info {
+            padding: 2rem;
+        }
+        
+        .product-title {
+            font-size: 2.5rem;
+            color: #2E8B57;
+            margin-bottom: 1rem;
+        }
+        
+        .product-price {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .price-item {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            flex: 1;
+        }
+        
+        .price-item.recommended {
+            background: linear-gradient(135deg, #FFD700 0%, #FFC700 100%);
+            color: #333;
+            position: relative;
+        }
+        
+        .price-item.recommended::before {
+            content: "⭐推荐";
+            position: absolute;
+            top: -10px;
+            right: 10px;
+            background: #ff4444;
+            color: white;
+            padding: 0.2rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+        
+        .price-duration {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .price-amount {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2E8B57;
+        }
+        
+        .price-item.recommended .price-amount {
+            color: #333;
+        }
+        
+        .original-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 0.9rem;
+        }
+        
+        .discount {
+            color: #ff4444;
+            font-weight: bold;
+        }
+        
+        .product-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .btn {
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 1rem;
+        }
+        
+        .btn-primary {
+            background: #FFD700;
+            color: #333;
+        }
+        
+        .btn-primary:hover {
+            background: #FFC700;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: #2E8B57;
+            border: 2px solid #2E8B57;
+        }
+        
+        .btn-outline:hover {
+            background: #2E8B57;
+            color: white;
+        }
+        
+        /* Info Sections */
+        .info-section {
+            padding: 3rem 0;
+            background: #f8f9fa;
+        }
+        
+        .info-section:nth-child(even) {
+            background: white;
+        }
+        
+        .info-title {
+            font-size: 2rem;
+            color: #2E8B57;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .info-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .info-list {
+            list-style: none;
+        }
+        
+        .info-list li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .info-list li::before {
+            content: "•";
+            color: #2E8B57;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        /* Reviews Section */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .review-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .review-rating {
+            color: #FFD700;
+            margin-bottom: 1rem;
+        }
+        
+        .review-text {
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+        
+        .review-author {
+            font-weight: bold;
+            color: #2E8B57;
+        }
+        
+        /* Promises Section */
+        .promises-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .promise-item {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .promise-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .promise-title {
+            font-weight: bold;
+            color: #2E8B57;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .product-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .product-title {
+                font-size: 2rem;
+            }
+            
+            .product-price {
+                flex-direction: column;
+            }
+            
+            .product-buttons {
+                flex-direction: column;
+            }
+            
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="index.html" class="back-link">
+                <span>←</span>
+                <span>返回首页</span>
+            </a>
+            <div class="nav-links">
+                <a href="register.html">立即注册</a>
+                <a href="#" class="btn btn-outline">免费咨询</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="product-section">
+            <div class="container">
+                <div class="product-container">
+                    <div class="product-image">
+                        <span style="font-size: 6rem; z-index: 1; position: relative;">🌿</span>
+                    </div>
+                    <div class="product-info">
+                        <h1 class="product-title">🌿 黄精百合粉</h1>
+                        
+                        <div class="product-price">
+                            <div class="price-item">
+                                <div class="price-duration">单疗程</div>
+                                <div class="price-amount">¥5,980</div>
+                                <div>20天疗程</div>
+                            </div>
+                            <div class="price-item recommended">
+                                <div class="price-duration">三疗程</div>
+                                <div class="price-amount">¥15,940</div>
+                                <div class="original-price">原价: ¥17,940</div>
+                                <div class="discount">节省: ¥2,000</div>
+                                <div>60天疗程</div>
+                            </div>
+                        </div>
+
+                        <div class="product-buttons">
+                            <a href="purchase.html" class="btn btn-primary">选择疗程</a>
+                            <a href="#" class="btn btn-outline">立即购买</a>
+                            <a href="#" class="btn btn-outline">免费咨询</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="info-section">
+            <div class="container">
+                <h2 class="info-title">📋 产品介绍</h2>
+                <div class="info-content">
+                    <ul class="info-list">
+                        <li><strong>主要成分：</strong>黄精、百合粉等天然草本精华</li>
+                        <li><strong>功效原理：</strong>调节新陈代谢，促进脂肪分解</li>
+                        <li><strong>使用方法：</strong>每日2次，每次1袋，温水冲服</li>
+                        <li><strong>注意事项：</strong>孕妇、哺乳期妇女慎用</li>
+                        <li><strong>储存方法：</strong>置于阴凉干燥处，避免阳光直射</li>
+                        <li><strong>产品规格：</strong>每盒20袋，每袋10g</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="info-section">
+            <div class="container">
+                <h2 class="info-title">🔬 科学依据</h2>
+                <div class="info-content">
+                    <ul class="info-list">
+                        <li><strong>传统配方：</strong>基于传统中医药理论，结合现代营养学</li>
+                        <li><strong>现代工艺：</strong>采用先进提取技术，保留有效成分</li>
+                        <li><strong>临床试验：</strong>经过严格的临床试验验证，安全有效</li>
+                        <li><strong>质量认证：</strong>获得国家相关质量认证和检测报告</li>
+                        <li><strong>专家推荐：</strong>多位营养学专家和中医师推荐使用</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="info-section">
+            <div class="container">
+                <h2 class="info-title">💬 用户评价</h2>
+                <div class="reviews-grid">
+                    <div class="review-card">
+                        <div class="review-rating">⭐⭐⭐⭐⭐</div>
+                        <div class="review-text">"使用30天减重8斤，效果很满意！客服也很专业，指导很到位。"</div>
+                        <div class="review-author">张女士</div>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-rating">⭐⭐⭐⭐⭐</div>
+                        <div class="review-text">"三个疗程下来，身材变化很明显。朋友们都说我瘦了很多，很推荐！"</div>
+                        <div class="review-author">李先生</div>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-rating">⭐⭐⭐⭐⭐</div>
+                        <div class="review-text">"客服很专业，指导很到位。使用过程中有任何问题都能及时得到解答。"</div>
+                        <div class="review-author">王女士</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="info-section">
+            <div class="container">
+                <h2 class="info-title">🛡️ 服务承诺</h2>
+                <div class="promises-grid">
+                    <div class="promise-item">
+                        <div class="promise-icon">✅</div>
+                        <div class="promise-title">效果明显，无效退款</div>
+                        <div>严格按照疗程使用，未达到预期效果可申请退款</div>
+                    </div>
+                    <div class="promise-item">
+                        <div class="promise-icon">👨‍⚕️</div>
+                        <div class="promise-title">专业团队全程指导</div>
+                        <div>专业营养师一对一指导，确保正确使用</div>
+                    </div>
+                    <div class="promise-item">
+                        <div class="promise-icon">🛡️</div>
+                        <div class="promise-title">正品保证，假一赔十</div>
+                        <div>所有产品均为正品，支持防伪查询</div>
+                    </div>
+                    <div class="promise-item">
+                        <div class="promise-icon">🔒</div>
+                        <div class="promise-title">隐私保护，安全可靠</div>
+                        <div>严格保护用户隐私，数据安全加密</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // 价格选择交互
+        document.querySelectorAll('.price-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.price-item').forEach(i => i.style.border = 'none');
+                this.style.border = '3px solid #2E8B57';
+            });
+        });
+
+        // 滚动动画
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // 观察所有section
+        document.querySelectorAll('.info-section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(20px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
